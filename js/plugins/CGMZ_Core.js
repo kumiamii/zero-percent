@@ -11,10 +11,10 @@
  * Become a Patron to get access to beta/alpha plugins plus other goodies!
  * https://www.patreon.com/CasperGamingRPGM
  * ============================================================================
- * Version: 1.32.0
+ * Version: 1.44.0
  * ----------------------------------------------------------------------------
  * Compatibility: Only tested with my CGMZ plugins.
- * Made for RPG Maker MZ 1.9.0
+ * Made for RPG Maker MZ 1.10.0
  * ----------------------------------------------------------------------------
  * Description: This is the core CGMZ plugin which is used extensively
  * by other CGMZ plugins and is likely to be required.
@@ -46,17 +46,20 @@
  * behaving incorrectly and your game will probably crash. Please do not
  * rename the js file.
  * --------------------------Latest Version------------------------------------
- * Hi all, this latest version adds a more exact clickable sprite object type,
- * which also takes pixel alpha into account as well. This will be used as an
- * option for clickable sprites that may have transparent space around them.
+ * Hi all, this latest version removes the final deprecated function from
+ * CGMZ_Temp, which was used a long time ago by [CGMZ] Achievements but has
+ * not been for some time now. While in the process of removing this, I also
+ * noticed that this plugin was returning hardcoded text in English for time
+ * units. This has been changed to new text parameters here in the Core so you
+ * can now easily localize these strings.
  *
- * This update also adds some blank functions important for other [CGMZ]
- * plugins in an effort to reduce load order importance for other [CGMZ]
- * plugins.
+ * A utility function was added to get the amount of weapons and armors in
+ * inventory plus equipped.
  *
- * Version 1.32.0
- * - Added more exact clickable sprite type
- * - Added empty functions to reduce order importance for [CGMZ] plugins
+ * Version 1.44.0
+ * - Added time unit text parameters
+ * - Added utility function for counting weapon and armor equipped
+ * - Remove deprecated function
  *
  * @command Initialize
  * @desc Re-initializes some CGMZ Classes. Only call this if you know what you
@@ -72,19 +75,9 @@
  * @desc Open the dev tool console on game start?
  * @default false
  *
- * @param Show FPS Counter
- * @type boolean
- * @desc Show fps counter on game start?
- * @default false
- *
  * @param Fullscreen
  * @type boolean
  * @desc Go fullscreen on game start?
- * @default false
- *
- * @param Simulate Production Env
- * @type boolean
- * @desc If set to true, this will cause the game to think you are NOT playtesting even when launched in editor
  * @default false
  *
  * @param Force Locale
@@ -125,6 +118,12 @@
  * @desc Determine if [CGMZ] windows should automatically scroll after so long of no user input
  * @default true
  *
+ * @param Add Space After Label
+ * @parent CGMZ Defaults
+ * @type boolean
+ * @desc Add a space after labels in [CGMZ] plugins?
+ * @default true
+ *
  * @param CGMZ Controls
  *
  * @param Scroll Up
@@ -136,6 +135,48 @@
  * @parent CGMZ Controls
  * @desc Keyboard key that when pressed will scroll scrolling windows down even when not active
  * @default s
+ *
+ * @param Text Options
+ *
+ * @param Days Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in days
+ * @default Days
+ *
+ * @param Hours Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in hours
+ * @default Hours
+ *
+ * @param Minutes Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in minutes
+ * @default Minutes
+ *
+ * @param Seconds Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in seconds
+ * @default Seconds
+ *
+ * @param Playtest Options
+ *
+ * @param Simulate Xbox Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Xbox
+ * @default false
+ *
+ * @param Simulate Playstation Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Playstation
+ * @default false
+ *
+ * @param Simulate Nintendo Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Nintendo
+ * @default false
 */
 /*:es
  * @author Casper Gaming
@@ -152,10 +193,10 @@
  * alfa, ademas de otras cosas geniales!
  * https://www.patreon.com/CasperGamingRPGM
  * ============================================================================
- * Versión: 1.31.0
+ * Versión: 1.44.0
  * ----------------------------------------------------------------------------
  * Compatibilidad: Sólo probado con mis CGMZ plugins.
- * Hecho para RPG Maker MZ 1.9.0
+ * Hecho para RPG Maker MZ 1.10.0
  * ----------------------------------------------------------------------------
  * Descripción: Este es el plugin principal de CGMZ que otros plugin de CGMZ 
  * utilizan ampliamente y es probable que sea necesario.
@@ -183,18 +224,20 @@
  * behaving incorrectly and your game will probably crash. Please do not
  * rename the js file.
  * --------------------------Latest Version------------------------------------
- * Hi all, this latest version adds gamepad connect and disconnect listeners,
- * which will help some plugins detect the gamepad status and when it changes.
+ * Hi all, this latest version removes the final deprecated function from
+ * CGMZ_Temp, which was used a long time ago by [CGMZ] Achievements but has
+ * not been for some time now. While in the process of removing this, I also
+ * noticed that this plugin was returning hardcoded text in English for time
+ * units. This has been changed to new text parameters here in the Core so you
+ * can now easily localize these strings.
  *
- * This version also keeps track of the background type set for a window, in
- * case it is needed later. It keeps track of the previous map id the player
- * was on as well, since some plugins can benefit from knowing the previous
- * map id.
+ * A utility function was added to get the amount of weapons and armors in
+ * inventory plus equipped.
  *
- * Version 1.31.0
- * - Added gamepad listeners
- * - Added window background type tracking
- * - Added previous map id tracking
+ * Version 1.44.0
+ * - Added time unit text parameters
+ * - Added utility function for counting weapon and armor equipped
+ * - Remove deprecated function
  *
  * @command Initialize
  * @text Inicializar 
@@ -213,22 +256,10 @@
  * @desc ¿Abrir la consola de herramientas de desarrollo al iniciar el juego?
  * @default false
  *
- * @param Show FPS Counter
- * @text Mostrar contador de FPS
- * @type boolean
- * @desc ¿Mostrar contador de fps al inicio del juego?
- * @default false
- *
  * @param Fullscreen
  * @text Pantalla completa
  * @type boolean
  * @desc ¿Ir a pantalla completa al inicio del juego?
- * @default false
- *
- * @param Simulate Production Env
- * @text Simular entorno de producción
- * @type boolean
- * @desc Si se establece en verdadero, esto hará que el juego piense que NO estás probando incluso cuando se inicia en el editor.
  * @default false
  *
  * @param Force Locale
@@ -269,6 +300,12 @@
  * @desc Determine if [CGMZ] windows should automatically scroll after so long of no user input
  * @default true
  *
+ * @param Add Space After Label
+ * @parent CGMZ Defaults
+ * @type boolean
+ * @desc Add a space after labels in [CGMZ] plugins?
+ * @default true
+ *
  * @param CGMZ Controls
  *
  * @param Scroll Up
@@ -280,27 +317,96 @@
  * @parent CGMZ Controls
  * @desc Keyboard key that when pressed will scroll scrolling windows down even when not active
  * @default s
+ *
+ * @param Text Options
+ *
+ * @param Days Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in days
+ * @default Días
+ *
+ * @param Hours Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in hours
+ * @default Horas
+ *
+ * @param Minutes Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in minutes
+ * @default Minutos
+ *
+ * @param Seconds Text
+ * @parent Text Options
+ * @desc Text to show for a time unit in seconds
+ * @default Segundos
+ *
+ * @param Playtest Options
+ *
+ * @param Simulate Xbox Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Xbox
+ * @default false
+ *
+ * @param Simulate Playstation Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Playstation
+ * @default false
+ *
+ * @param Simulate Nintendo Controller
+ * @parent Playtest Options
+ * @type boolean
+ * @desc If true, the controller type (if controller input detected) will be recorded as Nintendo
+ * @default false
 */
 var Imported = Imported || {};
 Imported.CGMZ_Core = true;
 var CGMZ = {};
 CGMZ.Versions = {};
-CGMZ.Versions["CGMZ Core"] = "1.31.0";
+CGMZ.Versions["CGMZ Core"] = "1.44.0";
 CGMZ.Core = {};
 CGMZ.Core.parameters = PluginManager.parameters('CGMZ_Core');
-CGMZ.Core.CheckForUpdates = (CGMZ.Core.parameters["Check for Updates"] === "true");
-CGMZ.Core.ShowDevTools = (CGMZ.Core.parameters["Dev Tools on Start"] === "true");
-CGMZ.Core.StartFullscreen = (CGMZ.Core.parameters["Fullscreen"] === "true");
-CGMZ.Core.ShowFPSCounter = (CGMZ.Core.parameters["Show FPS Counter"] === "true");
-CGMZ.Core.SimulateProductionEnv = (CGMZ.Core.parameters["Simulate Production Env"] === "true");
-CGMZ.Core.AutoScroll = (CGMZ.Core.parameters["Auto Scroll"] === "true");
-CGMZ.Core.ScrollSpeed = Number(CGMZ.Core.parameters["Scroll Speed"]);
-CGMZ.Core.ScrollWait = Number(CGMZ.Core.parameters["Scroll Wait"]);
-CGMZ.Core.ScrollDeceleration = parseFloat(CGMZ.Core.parameters["Scroll Deceleration"]);
 CGMZ.Core.ForceLanguage = CGMZ.Core.parameters["Force Locale"];
 CGMZ.Core.FallbackLanguage = CGMZ.Core.parameters["Fallback Locale"];
 CGMZ.Core.ScrollUp = CGMZ.Core.parameters["Scroll Up"];
 CGMZ.Core.ScrollDown = CGMZ.Core.parameters["Scroll Down"];
+CGMZ.Core.DaysText = CGMZ.Core.parameters["Days Text"];
+CGMZ.Core.HoursText = CGMZ.Core.parameters["Hours Text"];
+CGMZ.Core.MinutesText = CGMZ.Core.parameters["Minutes Text"];
+CGMZ.Core.SecondsText = CGMZ.Core.parameters["Seconds Text"];
+CGMZ.Core.ScrollSpeed = Number(CGMZ.Core.parameters["Scroll Speed"]);
+CGMZ.Core.ScrollWait = Number(CGMZ.Core.parameters["Scroll Wait"]);
+CGMZ.Core.ScrollDeceleration = parseFloat(CGMZ.Core.parameters["Scroll Deceleration"]);
+CGMZ.Core.CheckForUpdates = (CGMZ.Core.parameters["Check for Updates"] === "true");
+CGMZ.Core.ShowDevTools = (CGMZ.Core.parameters["Dev Tools on Start"] === "true");
+CGMZ.Core.StartFullscreen = (CGMZ.Core.parameters["Fullscreen"] === "true");
+CGMZ.Core.AutoScroll = (CGMZ.Core.parameters["Auto Scroll"] === "true");
+CGMZ.Core.SimulateXboxController = (CGMZ.Core.parameters["Simulate Xbox Controller"] === "true");
+CGMZ.Core.SimulatePlaystationController = (CGMZ.Core.parameters["Simulate Playstation Controller"] === "true");
+CGMZ.Core.SimulateNintendoController = (CGMZ.Core.parameters["Simulate Nintendo Controller"] === "true");
+CGMZ.Core.SpaceCharacter = (CGMZ.Core.parameters["Add Space After Label"] === "true") ? " " : "";
+//=============================================================================
+// CGMZ.CONSTANTS
+//-----------------------------------------------------------------------------
+// Constant values for use in plugins
+//=============================================================================
+CGMZ.CONSTANTS = {};
+CGMZ.CONSTANTS.DIRDOWN = 2;
+CGMZ.CONSTANTS.DIRLEFT = 4;
+CGMZ.CONSTANTS.DIRRIGHT = 6;
+CGMZ.CONSTANTS.DIRUP = 8;
+CGMZ.CONSTANTS.FADEBLACK = 0;
+CGMZ.CONSTANTS.FADEWHITE = 1;
+CGMZ.CONSTANTS.FADENONE = 2;
+CGMZ.CONSTANTS.PARAMHP = 0;
+CGMZ.CONSTANTS.PARAMMP = 1;
+CGMZ.CONSTANTS.PARAMATK = 2;
+CGMZ.CONSTANTS.PARAMDEF = 3;
+CGMZ.CONSTANTS.PARAMMAT = 4;
+CGMZ.CONSTANTS.PARAMMDF = 5;
+CGMZ.CONSTANTS.PARAMAGI = 6;
+CGMZ.CONSTANTS.PARAMLUK = 7;
 //=============================================================================
 // CGMZ_Utils
 //-----------------------------------------------------------------------------
@@ -309,6 +415,17 @@ CGMZ.Core.ScrollDown = CGMZ.Core.parameters["Scroll Down"];
 function CGMZ_Utils() {
 	throw new Error("This is a static class");
 }
+//-----------------------------------------------------------------------------
+// Handle switching scene classes pre-title
+//-----------------------------------------------------------------------------
+CGMZ_Utils.bootIndex = 0;
+CGMZ_Utils.bootSequence = ["Title"];
+CGMZ_Utils.getBootClass = function() {
+	switch(CGMZ_Utils.bootSequence[CGMZ_Utils.bootIndex]) {
+		case 'Title': return Scene_Title; break;
+	}
+	return null;
+};
 //-----------------------------------------------------------------------------
 // Calculate the average party level
 //-----------------------------------------------------------------------------
@@ -372,13 +489,13 @@ CGMZ_Utils.parseJSON = function(jsonString, returnObjWhenError = null, errorPlug
 //-----------------------------------------------------------------------------
 CGMZ_Utils.parseSoundEffectJSON = function(seJSON, callingPlugin = "[CGMZ] Core") {
 	const defaultSE = {Name:"",Volume:90,Pitch:100,Pan:0};
-	const parsedSE = this.parseJSON(seJSON, defaultSE, callingPlugin, "You had a Sound Effect parameter with invalid JSON. It could not be read.");
-	const se = {};
-	se.name = parsedSE.Name;
-	se.volume = Number(parsedSE.Volume);
-	se.pitch = Number(parsedSE.Pitch);
-	se.pan = Number(parsedSE.Pan);
-	return se;
+	const parsedSE = this.parseJSON(seJSON, defaultSE, callingPlugin, "You had an Audio parameter with invalid JSON. It could not be read.");
+	return {
+		name: parsedSE.Name,
+		volume: Number(parsedSE.Volume),
+		pitch: Number(parsedSE.Pitch),
+		pan: Number(parsedSE.Pan)
+	};
 };
 //-----------------------------------------------------------------------------
 // Takes a JSON parameter with "Red", "Green", and "Blue" and returns
@@ -388,25 +505,34 @@ CGMZ_Utils.parseSoundEffectJSON = function(seJSON, callingPlugin = "[CGMZ] Core"
 CGMZ_Utils.parseToneJSON = function(toneJSON, callingPlugin = "[CGMZ] Core") {
 	const defaultTone = {Red:-256,Green:0,Blue:0};
 	const parseTone = this.parseJSON(toneJSON, defaultTone, callingPlugin, "You had a Tone parameter with invalid JSON. It could not be read.");
-	const tone = {};
-	tone.Red = Number(parseTone.Red);
-	tone.Blue = Number(parseTone.Blue);
-	tone.Green = Number(parseTone.Green);
-	return tone;
+	return {
+		Red: Number(parseTone.Red),
+		Blue: Number(parseTone.Blue),
+		Green: Number(parseTone.Green)
+	};
 };
 //-----------------------------------------------------------------------------
-// Takes a JSON parameter with "Duration" "Weak Magnitude" "Strong Magnitude" "Start Delay"
+// Takes a JSON parameter with "X", "Y", "Width", and "Height", return rectangle object
+//-----------------------------------------------------------------------------
+CGMZ_Utils.parseRectangleJSON = function(json, callingPlugin = "[CGMZ] Core") {
+	const defaultRect = {X:0,Y:0,Width:0,Height:0};
+	const r = this.parseJSON(json, defaultRect, callingPlugin, "You had a Rectangle parameter with invalid JSON. It could not be read.");
+	return new Rectangle(Number(r.X), Number(r.Y), Number(r.Width), Number(r.Height));
+};
+//-----------------------------------------------------------------------------
+// Takes a JSON parameter with "Duration" "Weak Magnitude" "Strong Magnitude" "Start Delay" and "Force"
 // In CGMZ plugins, Duration of 0 is ignored
 //-----------------------------------------------------------------------------
 CGMZ_Utils.parseRumbleJSON = function(rumbleJSON, callingPlugin = "[CGMZ] Core") {
-	const defaultRumble = {startDelay:0,duration:0,weakMagnitude:0.0,strongMagnitude:0.0};
+	const defaultRumble = {"Start Delay": "0", "Duration": "0", "Weak Magnitude": "0.0", "Strong Magnitude": "0.0", "Force": "false"};
 	const parseRumble = this.parseJSON(rumbleJSON, defaultRumble, callingPlugin, "You had a Rumble parameter with invalid JSON. It could not be read.");
-	const rumble = {};
-	rumble.startDelay = Number(parseRumble["Start Delay"]) || 0;
-	rumble.duration = Number(parseRumble.Duration) || 0;
-	rumble.weakMagnitude = parseFloat(parseRumble["Weak Magnitude"]) || 0.0;
-	rumble.strongMagnitude = parseFloat(parseRumble["Strong Magnitude"]) || 0.0;
-	return rumble;
+	return {
+		startDelay: Number(parseRumble["Start Delay"]) || 0,
+		duration: Number(parseRumble.Duration) || 0,
+		weakMagnitude: parseFloat(parseRumble["Weak Magnitude"]) || 0.0,
+		strongMagnitude: parseFloat(parseRumble["Strong Magnitude"]) || 0.0,
+		forceRumble: (parseRumble.Force === 'true')
+	};
 };
 //-----------------------------------------------------------------------------
 // Takes a JSON parameter with "Volume" "Pitch" "Rate"
@@ -415,11 +541,11 @@ CGMZ_Utils.parseRumbleJSON = function(rumbleJSON, callingPlugin = "[CGMZ] Core")
 CGMZ_Utils.parseTTSJSON = function(TTSJSON, callingPlugin = "[CGMZ] Core") {
 	const defaultTTS = {Volume:0,Pitch:0,Rate:0};
 	const parseTTS = this.parseJSON(TTSJSON, defaultTTS, callingPlugin, "You had a Text To Speech parameter with invalid JSON. It could not be read.");
-	const tts = {};
-	tts.volume = parseFloat(parseTTS.Volume) || 0.0;
-	tts.pitch = parseFloat(parseTTS.Pitch) || 0.0;
-	tts.rate = parseFloat(parseTTS.Rate) || 0.0;
-	return tts;
+	return {
+		volume: parseFloat(parseTTS.Volume) || 0.0,
+		pitch: parseFloat(parseTTS.Pitch) || 0.0,
+		rate: parseFloat(parseTTS.Rate) || 0.0
+	};
 };
 //-----------------------------------------------------------------------------
 // Parses a toast object from json
@@ -476,6 +602,12 @@ CGMZ_Utils.setupToast = function(parseToast, callingPlugin = "[CGMZ] Core") {
 	return toast;
 };
 //-----------------------------------------------------------------------------
+// Get extension for video files
+//-----------------------------------------------------------------------------
+CGMZ_Utils.videoFileExt = function() {
+	return (Utils.canPlayWebm()) ? ".webm" : ".mp4";
+};
+//-----------------------------------------------------------------------------
 // Opens a URL in browser depending on environment
 //-----------------------------------------------------------------------------
 CGMZ_Utils.openURL = function(url, forcePopup = false) {
@@ -484,6 +616,18 @@ CGMZ_Utils.openURL = function(url, forcePopup = false) {
 	} else {
 		window.open(url);
 	}
+};
+//-----------------------------------------------------------------------------
+// Make label text taking into account automatic space
+//-----------------------------------------------------------------------------
+CGMZ_Utils.makeLabelText = function(label, color) {
+	return `\\c[${color}]${label}${CGMZ.Core.SpaceCharacter}\\c[0]`;
+};
+//-----------------------------------------------------------------------------
+// Make icon text, or return nothing if no icon
+//-----------------------------------------------------------------------------
+CGMZ_Utils.makeIconText = function(icon) {
+	return (icon) ? `\\i[${icon}]` : '';
 };
 //-----------------------------------------------------------------------------
 // Read a meta parameter, or return a default if none exists
@@ -507,6 +651,18 @@ CGMZ_Utils.readCommentBasic = function(commandList, searchVal, unique) {
 	}
 	if(unique) return (finds.length > 0) ? finds[0] : null;
 	return finds;
+};
+//-----------------------------------------------------------------------------
+// Basic search of event page for a comment tag, only reads the first line of a comment
+// If search value is found, it will return true, otherwise it returns false
+//-----------------------------------------------------------------------------
+CGMZ_Utils.searchComment = function(commandList, searchVal) {
+	for(const command of commandList) {
+		if(command.code === 108 && command.parameters[0].trim().includes(searchVal)) {
+			return true;
+		}
+	}
+	return false;
 };
 //-----------------------------------------------------------------------------
 // Check if can get the user's language
@@ -587,6 +743,25 @@ CGMZ_Utils.randomNumberInRange = function(min, max) {
 	return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 //-----------------------------------------------------------------------------
+// Roll for success, chance should be a number between 0 - 100
+//-----------------------------------------------------------------------------
+CGMZ_Utils.rollForSuccess = function(chance) {
+	return Math.floor(Math.random() * 100) <= chance;
+};
+//-----------------------------------------------------------------------------
+// Roll for success
+// chance should be a number between 0 - 100
+// key should be a string id to check if previous roll of same key was unlucky
+// If roll fails, it will roll again if it would fail the next time
+//-----------------------------------------------------------------------------
+CGMZ_Utils.rollForSuccessBasicBLP = function(chance, key) {
+	let result = this.rollForSuccess(chance);
+	const isBadLuck = $cgmz.getBasicBadLuckStatus(key);
+	if(isBadLuck && !result) result = this.rollForSuccess(chance);
+	$cgmz.setBasicBadLuckStatus(key, !result);
+	return result;
+};
+//-----------------------------------------------------------------------------
 // Returns a weighted result. Options should be an array of objects in the form:
 // {result: object, weight: number}
 // It will sum the weights together and return a result from within the weights
@@ -644,8 +819,25 @@ CGMZ_Utils.lookupItem = function(type, id) {
 		case 'tileset': return $dataTilesets[id];
 		case 'mapInfo': return $dataMapInfos[id];
 	}
-	this.reportError("Item type setup incorrectly", "[CGMZ] Core", "Check item parameters set up through [CGMZ] plugins");
+	this.reportError("Object type setup incorrectly", "[CGMZ] Core", "Check object parameters set up through [CGMZ] plugins");
 	return null;
+};
+//-----------------------------------------------------------------------------
+// Utility function to award the player currency, since it is a bit complicated when using [CGMZ] Currency System
+// WIP as this will be cleaner if [CGMZ] Currency System aliases it in the future
+//-----------------------------------------------------------------------------
+CGMZ_Utils.awardCurrency = function(id, amount) {
+	let awarded = false;
+	if(id && Imported.CGMZ_CurrencySystem) {
+		const currency = $cgmz.getCurrency(id);
+		if(currency) {
+			currency.gainCurrency(amount);
+			awarded = true;
+		}
+	}
+	if(!awarded) {
+		$gameParty.gainGold(amount);
+	}
 };
 //-----------------------------------------------------------------------------
 // Compare 2 numbers
@@ -698,6 +890,12 @@ CGMZ_Utils.reportError = function(error, origin, suggestion = "Update Plugins") 
 	console.warn(`Error in plugin: ${origin}\nError description: ${error}\nPossible solution: ${suggestion}`);
 };
 //-----------------------------------------------------------------------------
+// Report info to the console with standard styling
+//-----------------------------------------------------------------------------
+CGMZ_Utils.logInfo = function(info) {
+	console.info(`%c${info}`, 'color: #7AA7D7; font-weight: bold; font-size: 1.2em');
+};
+//-----------------------------------------------------------------------------
 // Save file to filesystem
 // This will cause web hosted games to crash
 //-----------------------------------------------------------------------------
@@ -747,7 +945,7 @@ CGMZ_Utils.filePath = function(folder, filename, ext) {
 //-----------------------------------------------------------------------------
 CGMZ_Utils.fsMkdir = function(path) {
 	const fs = require("fs");
-	if (!fs.existsSync(path)) {
+	if(!fs.existsSync(path)) {
 		fs.mkdirSync(path);
 	}
 };
@@ -757,7 +955,7 @@ CGMZ_Utils.fsMkdir = function(path) {
 //-----------------------------------------------------------------------------
 CGMZ_Utils.fsRename = function(oldPath, newPath) {
 	const fs = require("fs");
-	if (fs.existsSync(oldPath)) {
+	if(fs.existsSync(oldPath)) {
 		fs.renameSync(oldPath, newPath);
 	}
 };
@@ -767,7 +965,7 @@ CGMZ_Utils.fsRename = function(oldPath, newPath) {
 //-----------------------------------------------------------------------------
 CGMZ_Utils.fsUnlink = function(path) {
 	const fs = require("fs");
-	if (fs.existsSync(path)) {
+	if(fs.existsSync(path)) {
 		fs.unlinkSync(path);
 	}
 };
@@ -829,6 +1027,136 @@ CGMZ_Utils.lerpEaseOut = function(percent) {
 CGMZ_Utils.lerpEaseInOut = function(percent) {
 	return this.lerp(this.lerpEaseIn(percent), this.lerpEaseOut(percent), percent);
 };
+//-----------------------------------------------------------------------------
+// Route to proper lerp function based on mode
+//-----------------------------------------------------------------------------
+CGMZ_Utils.lerpRouter = function(start, end, percent, mode) {
+	switch(mode) {
+		case 'Linear': return this.lerp(start, end, percent);
+		case 'Ease In': return this.lerp(start, end, this.lerpEaseIn(percent));
+		case 'Ease Out': return this.lerp(start, end, this.lerpEaseOut(percent));
+		case 'Ease In Out': return this.lerp(start, end, this.lerpEaseInOut(percent));
+	}
+	return this.lerp(start, end, percent);
+};
+//-----------------------------------------------------------------------------
+// Takes RGB colors and converts it to hex string. Optionally, you can pass in
+// a RGB(x, y, z) string as the first value
+//-----------------------------------------------------------------------------
+CGMZ_Utils.rgbToHex = function(r, g, b) {
+	if(typeof r === 'string' && typeof g === 'undefined') {
+		const rgb = r.replace(/[^\d,]/g, '').split(',').map(x => Number(x));
+		r = rgb[0];
+		g = rgb[1];
+		b = rgb[2];
+	}
+	return `#${r.toString(16).padZero(2)}${g.toString(16).padZero(2)}${b.toString(16).padZero(2)}`;
+};
+//-----------------------------------------------------------------------------
+// Takes hex color value and converts them to rgb string, optionally supports
+// alpha value which will return rgba with given alpha
+//-----------------------------------------------------------------------------
+CGMZ_Utils.hexToRGB = function(string, alpha = undefined) {
+	const hex = string.replace('#', '');
+	if(hex.length === 3) {
+		hex = hex.split('').map(c => c + c).join('');
+	}
+	const num = parseInt(hex, 16);
+	const r = (num >> 16) & 255;
+	const g = (num >> 8) & 255;
+	const b = num & 255;
+	return (typeof alpha === 'undefined') ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
+//-----------------------------------------------------------------------------
+// Convert radians to degrees
+//-----------------------------------------------------------------------------
+CGMZ_Utils.radiansToDegrees = function(r) {
+	return r * (180 / Math.PI);
+};
+//-----------------------------------------------------------------------------
+// Convert degrees to radians
+//-----------------------------------------------------------------------------
+CGMZ_Utils.degreesToRadians = function(d) {
+	return d * (Math.PI / 180);
+};
+//-----------------------------------------------------------------------------
+// Add [CGMZ] listeners
+//-----------------------------------------------------------------------------
+CGMZ_Utils.initializeListeners = function() {
+	const pf = {passive: false};
+	document.addEventListener("mousedown", this.onAnyInput.bind(this));
+	document.addEventListener("mousemove", this.onAnyInput.bind(this));
+	document.addEventListener("mouseleave", this.onMouseLeave.bind(this));
+	document.addEventListener("mouseenter", this.onMouseEnter.bind(this));
+	document.addEventListener("mouseup", this.onAnyInput.bind(this));
+	document.addEventListener("wheel", this.onAnyInput.bind(this), pf);
+	document.addEventListener("touchstart", this.onAnyInput.bind(this), pf);
+	document.addEventListener("touchmove", this.onAnyInput.bind(this), pf);
+	document.addEventListener("touchend", this.onAnyInput.bind(this));
+	document.addEventListener("touchcancel", this.onAnyInput.bind(this));
+	document.addEventListener("keydown", this.onAnyInput.bind(this));
+	document.addEventListener("keyup", this.onAnyInput.bind(this));
+	window.addEventListener("gamepadconnected", this.onGamepadConnected.bind(this));
+	window.addEventListener("gamepaddisconnected", this.onGamepadDisconnected.bind(this));
+	window.addEventListener("blur", this.onLoseFocus.bind(this));
+	window.addEventListener("focus", this.onGainFocus.bind(this));
+	window.addEventListener("beforeprint", this.onBeforePrint.bind(this));
+	window.addEventListener("afterprint", this.onAfterPrint.bind(this));
+};
+//-----------------------------------------------------------------------------
+// Input listener (any)
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onAnyInput = function(event) {
+	$cgmzTemp?.onAnyInput(event);
+};
+//-----------------------------------------------------------------------------
+// Mouse leave listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onMouseLeave = function(event) {
+	$cgmzTemp?.onMouseLeave(event);
+};
+//-----------------------------------------------------------------------------
+// Mouse enter listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onMouseEnter = function(event) {
+	$cgmzTemp?.onMouseEnter(event);
+};
+//-----------------------------------------------------------------------------
+// Gamepad connected listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onGamepadConnected = function(event) {
+	$cgmzTemp?.onGamepadConnected(event);
+};
+//-----------------------------------------------------------------------------
+// Gamepad disconnected listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onGamepadDisconnected = function(event) {
+	$cgmzTemp?.onGamepadDisconnected(event);
+};
+//-----------------------------------------------------------------------------
+// Lose focus listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onLoseFocus = function(event) {
+	$cgmzTemp?.onLoseFocus(event);
+};
+//-----------------------------------------------------------------------------
+// Gain focus listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onGainFocus = function(event) {
+	$cgmzTemp?.onGainFocus(event);
+};
+//-----------------------------------------------------------------------------
+// Before Print listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onBeforePrint = function(event) {
+	$cgmzTemp?.onBeforePrint(event);
+};
+//-----------------------------------------------------------------------------
+// After Print listener
+//-----------------------------------------------------------------------------
+CGMZ_Utils.onAfterPrint = function(event) {
+	$cgmzTemp?.onAfterPrint(event);
+};
 //=============================================================================
 // CGMZ_Temp
 //-----------------------------------------------------------------------------
@@ -848,7 +1176,6 @@ CGMZ_Temp.prototype.initialize = function() {
 	this.registerPluginCommands();
 	this.initEnvVariables();
 	this.initCoreVariables();
-	this.addWindowEventListeners();
 };
 //-----------------------------------------------------------------------------
 // Set up environment variables
@@ -874,6 +1201,7 @@ CGMZ_Temp.prototype.getMaxCanvasSize = function() {
 CGMZ_Temp.prototype.initCoreVariables = function() {
 	this._idleCounter = 0;
 	this._anyKeyPressed = false;
+	this._isMouseInFrame = true;
 	this._lastGamePadIndex = null;
 	this._lastGamePadId = null;
 	this._lastInputType = null;
@@ -948,16 +1276,6 @@ CGMZ_Temp.prototype.pluginCommandReinitialize = function() {
 	$cgmz.createPluginData();
 };
 //-----------------------------------------------------------------------------
-// Takes a filepath of folder+filename and returns object with separate folder+filename
-// Deprecated. Use CGMZ_Utils.getImageData instead.
-//-----------------------------------------------------------------------------
-CGMZ_Temp.prototype.getImageData = function(imageLoc) {
-	const splitPath = imageLoc.split("/");
-	const file = splitPath.pop();
-	const path = splitPath.join("/");
-	return {folder: "img/" + path + "/", filename: file};
-};
-//-----------------------------------------------------------------------------
 // Takes an amount of seconds and tries to approximate it to Hours, Minutes, or Seconds
 // Does not go above days as a time unit.
 // For example, 30 seconds would return [30, "seconds"]
@@ -968,45 +1286,22 @@ CGMZ_Temp.prototype.getImageData = function(imageLoc) {
 // If forceApproximation is true, will round down to nearest even unit provided
 // by approximateToUnitString
 //-----------------------------------------------------------------------------
-CGMZ_Temp.prototype.approximateTimeValue = function(seconds, forceApproximation = false, approximateToUnitString) {
+CGMZ_Temp.prototype.approximateTimeValue = function(seconds) {
 	let value = [];
-	if(forceApproximation) {
-		value[0] = this.approximateTimeValueToUnit(seconds, approximateToUnitString);
-		value[1] = approximateToUnitString;
-	}
-	else if(seconds >= 86400) { // 86400 seconds in a day
+	if(seconds >= 86400) { // 86400 seconds in a day
 		value[0] = Math.floor(seconds/60/60/24);
-		value[1] = "Days";
-	}
-	else if(seconds >= 3600 && seconds < 86400) { // 3060 seconds in an hour, 86400 seconds in a day
+		value[1] = CGMZ.Core.DaysText;
+	} else if(seconds >= 3600 && seconds < 86400) { // 3060 seconds in an hour, 86400 seconds in a day
 		value[0] = Math.floor(seconds/60/60);
-		value[1] = "Hours";
-	}
-	else if(seconds >= 60 && seconds < 3600) { // 60 seconds in a minute, 3600 seconds in an hour
+		value[1] = CGMZ.Core.HoursText;
+	} else if(seconds >= 60 && seconds < 3600) { // 60 seconds in a minute, 3600 seconds in an hour
 		value[0] = Math.floor(seconds/60);
-		value[1] = "Minutes";
-	}
-	else if(seconds < 60) { // 60 seconds in a minute
+		value[1] = CGMZ.Core.MinutesText;
+	} else {
 		value[0] = seconds;
-		value[1] = "Seconds";
+		value[1] = CGMZ.Core.SecondsText;
 	}
 	return value;
-};
-//-----------------------------------------------------------------------------
-// Takes an amount of seconds and approximates it to an amount of time units (minute, hour, day)
-// Deprecated, not currently used anywhere in CGMZ plugins. During removal, will adjust above function
-//-----------------------------------------------------------------------------
-CGMZ_Temp.prototype.approximateTimeValueToUnit = function(seconds, unitString) {
-	switch(unitString) {
-		case "Days": return Math.floor(seconds/60/60/24);
-		case "Hours": return Math.floor(seconds/60/60);
-		case "Minutes": return Math.floor(seconds/60);
-		case "Seconds": return seconds;
-	}
-	const script = "[CGMZ] Core";
-	const error = "Unrecognized unitString in approximateTimeValueToUnit()";
-	CGMZ_Utils.reportError(error, script);
-	return 0;
 };
 //-----------------------------------------------------------------------------
 // Request a response from an API using fetch, and output response to custom
@@ -1024,24 +1319,6 @@ CGMZ_Temp.prototype.requestResponse = function(url, func) {
 	});
 };
 //-----------------------------------------------------------------------------
-// Add listeners to window events
-//-----------------------------------------------------------------------------
-CGMZ_Temp.prototype.addWindowEventListeners = function() {
-	const pf = { passive: false };
-	document.addEventListener("mousedown", this.onAnyInput.bind(this));
-	document.addEventListener("mousemove", this.onAnyInput.bind(this));
-	document.addEventListener("mouseup", this.onAnyInput.bind(this));
-	document.addEventListener("wheel", this.onAnyInput.bind(this), pf);
-	document.addEventListener("touchstart", this.onAnyInput.bind(this), pf);
-	document.addEventListener("touchmove", this.onAnyInput.bind(this), pf);
-	document.addEventListener("touchend", this.onAnyInput.bind(this));
-	document.addEventListener("touchcancel", this.onAnyInput.bind(this));
-	document.addEventListener("keydown", this.onAnyInput.bind(this));
-	document.addEventListener("keyup", this.onAnyInput.bind(this));
-	window.addEventListener("gamepadconnected", this.onGamepadConnected.bind(this));
-	window.addEventListener("gamepaddisconnected", this.onGamepadDisconnected.bind(this));
-};
-//-----------------------------------------------------------------------------
 // Handler for when a gamepad is connected
 //-----------------------------------------------------------------------------
 CGMZ_Temp.prototype.onGamepadConnected = function(event) {
@@ -1052,6 +1329,48 @@ CGMZ_Temp.prototype.onGamepadConnected = function(event) {
 //-----------------------------------------------------------------------------
 CGMZ_Temp.prototype.onGamepadDisconnected = function(event) {
 	// Implemented by plugins
+};
+//-----------------------------------------------------------------------------
+// Handler for mouse leaving the window
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onMouseLeave = function(event) {
+	this._isMouseInFrame = false;
+};
+//-----------------------------------------------------------------------------
+// Handler for mouse entering the window
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onMouseEnter = function(event) {
+	this._isMouseInFrame = true;
+};
+//-----------------------------------------------------------------------------
+// Check if mouse is in frame
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.isMouseInFrame = function() {
+	return this._isMouseInFrame;
+};
+//-----------------------------------------------------------------------------
+// Called when focus is lost
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onLoseFocus = function(event) {
+	//
+};
+//-----------------------------------------------------------------------------
+// Called when focus is gained
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onGainFocus = function(event) {
+	//
+};
+//-----------------------------------------------------------------------------
+// Called before printing the game screen
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onBeforePrint = function(event) {
+	//
+};
+//-----------------------------------------------------------------------------
+// Called after print dialogue is closed (printed or canceled)
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.onAfterPrint = function(event) {
+	//
 };
 //-----------------------------------------------------------------------------
 // Handler for any input detected
@@ -1087,6 +1406,26 @@ CGMZ_Temp.prototype.updateLastGamepad = function(gamepad) {
 	this._lastInputType = "gamepad";
 };
 //-----------------------------------------------------------------------------
+// Get last gamepad brand
+//-----------------------------------------------------------------------------
+CGMZ_Temp.prototype.getLastGamepadBrand = function() {
+	if($gameTemp.isPlaytest()) {
+		if(CGMZ.Core.SimulateXboxController) return 'xbox';
+		if(CGMZ.Core.SimulatePlaystationController) return 'playstation';
+		if(CGMZ.Core.SimulateNintendoController) return 'nintendo';
+	}
+	if(!this._lastGamePadId) return 'xbox';
+	const ps = /(playstation|dualshock|dualsense|sony)/i;
+	const nintendo = /(nintendo|switch|joycon|joy-con|joy con)/i;
+	if(ps.test(this._lastGamePadId)) {
+		return 'playstation';
+	}
+	if(nintendo.test(this._lastGamePadId)) {
+		return 'nintendo';
+	}
+	return 'xbox';
+};
+//-----------------------------------------------------------------------------
 // Gets the last gamepad that input was detected for
 //-----------------------------------------------------------------------------
 CGMZ_Temp.prototype.getLastGamepad = function() {
@@ -1114,7 +1453,7 @@ CGMZ_Temp.prototype.inputClear = function() {
 // on key down
 //-----------------------------------------------------------------------------
 CGMZ_Temp.prototype.onKeyDown = function(event) {
-	let key = event.key;
+	const key = event.key;
 	if(key) {
 		this._inputCurrentState[key] = true;
 		this.refreshForKeysDown();
@@ -1125,9 +1464,11 @@ CGMZ_Temp.prototype.onKeyDown = function(event) {
 // on key up
 //-----------------------------------------------------------------------------
 CGMZ_Temp.prototype.onKeyUp = function(event) {
-	let key = event.key;
+	const key = event.key;
 	if(key) {
 		this._inputCurrentState[key] = false;
+		this._inputCurrentState[key.toLowerCase()] = false;
+		this._inputCurrentState[key.toUpperCase()] = false;
 		this.refreshForKeysUp();
 	}
 };
@@ -1197,6 +1538,7 @@ function CGMZ_Core() {
 //-----------------------------------------------------------------------------
 CGMZ_Core.prototype.initialize = function() {
 	this._cgmzTimers = [];
+	this._cgmzBasicBadLuck = {};
 	this.createPluginData();
 };
 //-----------------------------------------------------------------------------
@@ -1210,6 +1552,7 @@ CGMZ_Core.prototype.createPluginData = function() {
 //-----------------------------------------------------------------------------
 CGMZ_Core.prototype.onAfterLoad = function() {
 	if(!this._cgmzTimers) this._cgmzTimers = [];
+	if(!this._cgmzBasicBadLuck) this._cgmzBasicBadLuck = {};
 	this.deleteAfterLoad();
 	this.patchAfterLoad();
 	this.createAfterLoad();
@@ -1287,6 +1630,18 @@ CGMZ_Core.prototype.executeTimerById = function(id) {
 		}
 	}
 };
+//-----------------------------------------------------------------------------
+// Get bad luck status
+//-----------------------------------------------------------------------------
+CGMZ_Core.prototype.getBasicBadLuckStatus = function(key) {
+	return this._cgmzBasicBadLuck[key];
+};
+//-----------------------------------------------------------------------------
+// Get bad luck status
+//-----------------------------------------------------------------------------
+CGMZ_Core.prototype.setBasicBadLuckStatus = function(key, val) {
+	this._cgmzBasicBadLuck[key] = val;
+};
 //=============================================================================
 // CGMZ_Timer
 //-----------------------------------------------------------------------------
@@ -1329,11 +1684,7 @@ Game_Map.prototype.setup = function(mapId) {
 // Get CGMZ map name
 //-----------------------------------------------------------------------------
 Game_Map.prototype.CGMZ_getMapName = function() {
-	let name = "Unknown";
-	if($dataMap && $dataMap.meta && $dataMap.meta.cgmzname) {
-		name = $dataMap.meta.cgmzname;
-	}
-	return name;
+	return ($dataMap?.meta?.cgmzname) ? $dataMap.meta.cgmzname : "Unknown";
 };
 //-----------------------------------------------------------------------------
 // Add base function to prevent order requirements with plugins using this
@@ -1355,6 +1706,23 @@ Game_Player.prototype.reserveTransfer = function(mapId, x, y, d, fadeType) {
 	if($gameMap) $gameMap.cgmz_previousMapId = $gameMap.mapId();
 };
 //=============================================================================
+// Game_Character
+//-----------------------------------------------------------------------------
+// Add simple functions for getting direction to x/y
+//=============================================================================
+//-----------------------------------------------------------------------------
+// Find direction to coordinate
+//-----------------------------------------------------------------------------
+Game_Character.prototype.CGMZ_directionToCoordinate = function(x, y) {
+	const sx = this.deltaXFrom(x);
+	const sy = this.deltaYFrom(y);
+	if(Math.abs(sx) > Math.abs(sy)) {
+		return (sx > 0) ? 4 : 6;
+	} else if (sy !== 0) {
+		return (sy > 0) ? 8 : 2;
+	}
+};
+//=============================================================================
 // Game_System
 //-----------------------------------------------------------------------------
 // Add call to CGMZ_Core after load
@@ -1366,6 +1734,44 @@ const alias_CGMZ_Core_GameSystem_onAfterLoad = Game_System.prototype.onAfterLoad
 Game_System.prototype.onAfterLoad = function() {
 	alias_CGMZ_Core_GameSystem_onAfterLoad.call(this);
 	$cgmz.onAfterLoad();
+};
+//=============================================================================
+// Game_Party
+//-----------------------------------------------------------------------------
+// Add function to get number of item in inventory + actor equips
+//=============================================================================
+//-----------------------------------------------------------------------------
+// Get num items from inventory + actor equips
+//-----------------------------------------------------------------------------
+Game_Party.prototype.CGMZ_numItemsIncludingEquipped = function(item) {
+	let amount = this.numItems(item);
+	for(const actor of this.members()) {
+		const equips = actor.equips();
+		for(const equip of equips) {
+			if(DataManager.isWeapon(equip) && DataManager.isWeapon(item) && equip.id === item.id) amount++
+			if(DataManager.isArmor(equip) && DataManager.isArmor(item) && equip.id === item.id) amount++
+		}
+	}
+	return amount;
+};
+//=============================================================================
+// Game_Interpreter
+//-----------------------------------------------------------------------------
+// Add wait mode for player input
+//=============================================================================
+//-----------------------------------------------------------------------------
+// Also check for CGMZ input wait mode
+//-----------------------------------------------------------------------------
+const alias_CGMZCore_GameInterpreter_updateWaitMode = Game_Interpreter.prototype.updateWaitMode;
+Game_Interpreter.prototype.updateWaitMode = function() {
+	const tempMode = this._waitMode;
+	const oldReturn = alias_CGMZCore_GameInterpreter_updateWaitMode.call(this);
+	if(tempMode === 'CGMZ_inputWait') {
+		const waiting = !(TouchInput.isTriggered() || Input.isTriggered('ok'));
+		if(waiting) this._waitMode = 'CGMZ_inputWait';
+		return waiting;
+	}
+	return oldReturn;
 };
 //=============================================================================
 // DataManager
@@ -1403,15 +1809,29 @@ DataManager.extractSaveContents = function(contents) {
 //=============================================================================
 // SceneManager
 //-----------------------------------------------------------------------------
-// Update CGMZ_Core every frame
+// Update CGMZ Temp every frame
 //=============================================================================
 //-----------------------------------------------------------------------------
-// Update CGMZ_Core
+// Initialize listeners
+//-----------------------------------------------------------------------------
+const alias_CGMZCore_SceneManager_initialize = SceneManager.initialize;
+SceneManager.initialize = function() {
+	alias_CGMZCore_SceneManager_initialize.call(this);
+	this.CGMZ_initializeListeners();
+};
+//-----------------------------------------------------------------------------
+// Initialize listeners
+//-----------------------------------------------------------------------------
+SceneManager.CGMZ_initializeListeners = function() {
+	CGMZ_Utils.initializeListeners();
+};
+//-----------------------------------------------------------------------------
+// Update CGMZ Temp
 //-----------------------------------------------------------------------------
 const alias_CGMZ_Core_SceneManager_updateMain = SceneManager.updateMain;
 SceneManager.updateMain = function() {
 	alias_CGMZ_Core_SceneManager_updateMain.call(this);
-	if($cgmzTemp) $cgmzTemp.update();
+	$cgmzTemp?.update();
 };
 //-----------------------------------------------------------------------------
 // Also init CGMZ_Video
@@ -1420,6 +1840,12 @@ const alias_CGMZCore_SceneManager_initVideo = SceneManager.initVideo;
 SceneManager.initVideo = function() {
 	alias_CGMZCore_SceneManager_initVideo.call(this);
 	CGMZ_Video.initialize(Graphics.width, Graphics.height);
+};
+//-----------------------------------------------------------------------------
+// Check if current scene constructor matches
+//-----------------------------------------------------------------------------
+SceneManager.CGMZ_isCurrentScene = function(constructorName) {
+	return this._scene?.constructor.name === constructorName;
 };
 //=============================================================================
 // Graphics
@@ -1449,9 +1875,6 @@ Scene_Boot.prototype.start = function() {
 	alias_CGMZ_Core_Scene_Boot_start.apply(this, arguments);
 	if($gameTemp.isPlaytest() && CGMZ.Core.ShowDevTools) {
 		SceneManager.showDevTools();
-	}
-	if($gameTemp.isPlaytest() && CGMZ.Core.ShowFPSCounter) {
-		Graphics._switchFPSCounter();
 	}
 	if(CGMZ.Core.StartFullscreen) {
 		Graphics._requestFullScreen();
@@ -1519,10 +1942,31 @@ CGMZ_Window_Scrollable.prototype.requestRefresh = function() {
 //-----------------------------------------------------------------------------
 CGMZ_Window_Scrollable.prototype.processHandling = function() {
 	if (this.isActive()) {
-		if (this.isCancelEnabled() && (Input.isRepeated('cancel') || TouchInput.isCancelled())) {
+		if(this.isCancelEnabled() && (Input.isRepeated('cancel') || TouchInput.isCancelled())) {
 			this.processCancel();
 		}
+		if(this.isHandled("pagedown") && Input.isTriggered("pagedown")) {
+			this.processPagedown();
+		} else if(this.isHandled("pageup") && Input.isTriggered("pageup")) {
+			this.processPageup();
+		}
 	}
+};
+//-----------------------------------------------------------------------------
+// Process page up
+//-----------------------------------------------------------------------------
+CGMZ_Window_Scrollable.prototype.processPageup = function() {
+	this.updateInputData();
+	this.deactivate();
+	this.callHandler("pageup");
+};
+//-----------------------------------------------------------------------------
+// Process page down
+//-----------------------------------------------------------------------------
+CGMZ_Window_Scrollable.prototype.processPagedown = function() {
+	this.updateInputData();
+	this.deactivate();
+	this.callHandler("pagedown");
 };
 //-----------------------------------------------------------------------------
 // Process Cancel
@@ -1683,7 +2127,7 @@ CGMZ_Window_Scrollable.prototype.isTouchedInsideFrame = function() {
 CGMZ_Window_Scrollable.prototype.onTouchScrollStart = function() {
 	this._scrollTouching = true;
 	this._scrollLastTouchY = TouchInput.y;
-	this.setScrollAccel(0, 0);
+	this.setScrollAccel(0);
 };
 //-----------------------------------------------------------------------------
 // Handling for current scroll via touch
@@ -2116,25 +2560,17 @@ CGMZ_Window_Selectable.prototype.itemRect = function(index) {
 // Ensure Cursor is Visible
 //-----------------------------------------------------------------------------
 CGMZ_Window_Selectable.prototype.ensureCursorVisible = function(smooth) {
-	if (this._cursorAll) {
+	if(this._cursorAll) {
 		this.scrollTo(0, 0);
-	} else if (this.innerHeight > 0 && this.row() >= 0) {
+	} else if(this.innerHeight > 0 && this.row() >= 0) {
 		const scrollY = this.scrollY();
 		const itemTop = this.itemHeightOfIndex(this.index());
 		const itemBottom = itemTop + this.itemHeight(this.index());
 		const scrollMin = itemBottom - this.innerHeight;
-		if (scrollY > itemTop) {
-			if (smooth) {
-				this.smoothScrollTo(0, itemTop);
-			} else {
-				this.scrollTo(0, itemTop);
-			}
-		} else if (scrollY < scrollMin) {
-			if (smooth) {
-				this.smoothScrollTo(0, scrollMin);
-			} else {
-				this.scrollTo(0, scrollMin);
-			}
+		if(scrollY > itemTop) {
+			(smooth) ? this.smoothScrollTo(0, itemTop) : this.scrollTo(0, itemTop);
+		} else if(scrollY < scrollMin) {
+			(smooth) ? this.smoothScrollTo(0, scrollMin) : this.scrollTo(0, scrollMin);
 		}
 	}
 };
@@ -2151,7 +2587,7 @@ CGMZ_Window_Selectable.prototype.drawItemBackground = function(index) {
 CGMZ_Window_Selectable.prototype.drawBackgroundRect = function(rect, index) {
 	const item = this.getPreviousCategoryItem(index);
 	this.setNewCategory(item);
-	if(!this._category) {
+	if(!this._category || !this._category._color1 || !this._category._color2) {
 		Window_Selectable.prototype.drawBackgroundRect.call(this, rect);
 		return;
 	}
@@ -2323,8 +2759,7 @@ Window_Base.prototype.CGMZ_clearAnimatedRegion = function(target, rect) {
 		case 'both':
 			this.contentsBack.clearRect(rect.x, rect.y, rect.width, rect.height);
 			this.contents.clearRect(rect.x, rect.y, rect.width, rect.height); break;
-		case 'custom':
-			this.CGMZ_processCustomAnimatedRegionTarget(rect);
+		case 'custom': this.CGMZ_processCustomAnimatedRegionTarget(rect); break;
 	}
 };
 //-----------------------------------------------------------------------------
@@ -2410,6 +2845,12 @@ Window_Base.prototype.CGMZ_drawDivider = function(rect, color1 = ColorManager.ga
 // Draw a semi-transparent background rectangle
 //-----------------------------------------------------------------------------
 Window_Base.prototype.CGMZ_drawBackgroundRectangle = function(rect, color = "rgba(32, 32, 32, 0.5)") {
+	this.contentsBack.fillRect(rect.x, rect.y, rect.width, rect.height, color);
+};
+//-----------------------------------------------------------------------------
+// Draw a semi-transparent foreground rectangle
+//-----------------------------------------------------------------------------
+Window_Base.prototype.CGMZ_drawForegroundRectangle = function(rect, color = "rgba(32, 32, 32, 0.5)") {
 	this.contents.fillRect(rect.x, rect.y, rect.width, rect.height, color);
 };
 //-----------------------------------------------------------------------------
@@ -2420,8 +2861,8 @@ Window_Base.prototype.CGMZ_drawBackgroundGradientRectangle = function(rect, c1 =
 	const y = rect.y;
 	const w = rect.width;
 	const h = rect.height;
-	this.contents.gradientFillRect(x, y, w, h, c1, c2, vertical);
-	this.contents.strokeRect(x, y, w, h, c1);
+	this.contentsBack.gradientFillRect(x, y, w, h, c1, c2, vertical);
+	this.contentsBack.strokeRect(x, y, w, h, c1);
 };
 //-----------------------------------------------------------------------------
 // Draw a checkbox
@@ -2652,13 +3093,6 @@ Window_Base.prototype.CGMZ_textSizeEx = function(text) {
 	this.processAllText(textState);
 	return {width: textState.outputWidth, height: textState.outputHeight};
 };
-//-----------------------------------------------------------------------------
-// Make sure x and y are whole numbers, seems to be needed
-//-----------------------------------------------------------------------------
-const alias_CGMZCore_WindowBase_drawIcon = Window_Base.prototype.drawIcon;
-Window_Base.prototype.drawIcon = function(iconIndex, x, y) {
-	alias_CGMZCore_WindowBase_drawIcon.call(this, iconIndex, Math.floor(x), Math.floor(y));
-};
 //=============================================================================
 // Window_Selectable
 //-----------------------------------------------------------------------------
@@ -2737,6 +3171,25 @@ Window_Selectable.prototype.CGMZ_bltCommandBackground = function(bitmap, rect, o
 	const dx = rect.x;
 	const dy = rect.y;
 	this.contentsBack.blt(bitmap, sx, sy, sw, sh, dx, dy, dw, dh);
+};
+//-----------------------------------------------------------------------------
+// Draw a standard icon + name + new text
+//-----------------------------------------------------------------------------
+Window_Selectable.prototype.CGMZ_drawStandardLineItem = function(rect, iconIndex, txt, newTxt, iconAlign, txtAlign, newTxtAlign) {
+	let textWidth = rect.width;
+	let x = 0;
+	if(newTxt) {
+		const indicatorWidth = this.CGMZ_textSizeEx(newTxt).width + 4;
+		textWidth -= indicatorWidth
+		this.CGMZ_drawTextLine(newTxt, rect.x, rect.y, rect.width, newTxtAlign);
+		if(newTxtAlign === 'left') x = indicatorWidth;
+	}
+	if(iconIndex) {
+		textWidth -= ImageManager.iconWidth;
+		this.CGMZ_drawTextLine(`\\i[${iconIndex}]`, rect.x, rect.y, rect.width, iconAlign);
+		if(iconAlign === 'left') x = ImageManager.iconWidth;
+	}
+	this.CGMZ_drawTextLine(txt, rect.x + x , rect.y, textWidth, txtAlign);
 };
 //=============================================================================
 // Window_BattleLog
@@ -2965,7 +3418,7 @@ Sprite_CGMZ_MapAnimation.prototype.updatePosition = function() {
 const CGMZ_Core_Input_onKeyDown = Input._onKeyDown;
 Input._onKeyDown = function(event) {
 	CGMZ_Core_Input_onKeyDown.call(this, event);
-	if($cgmzTemp) $cgmzTemp.onKeyDown(event);
+	$cgmzTemp?.onKeyDown(event);
 };
 //-----------------------------------------------------------------------------
 // Pass Inputs to CGMZ Temp
@@ -2973,7 +3426,7 @@ Input._onKeyDown = function(event) {
 const CGMZ_Core_Input_onKeyUp = Input._onKeyUp;
 Input._onKeyUp = function(event) {
 	CGMZ_Core_Input_onKeyUp.call(this, event);
-	if($cgmzTemp) $cgmzTemp.onKeyUp(event);
+	$cgmzTemp?.onKeyUp(event);
 };
 //-----------------------------------------------------------------------------
 // Also clear CGMZ Input
@@ -2981,7 +3434,7 @@ Input._onKeyUp = function(event) {
 const CGMZ_Core_Input_onLostFocus = Input._onLostFocus;
 Input._onLostFocus = function() {
 	CGMZ_Core_Input_onLostFocus.call(this);
-	if($cgmzTemp) $cgmzTemp.inputClear();
+	$cgmzTemp?.inputClear();
 };
 //-----------------------------------------------------------------------------
 // Send gamepad id to CGMZ Temp
@@ -2994,18 +3447,6 @@ Input._updateGamepadState = function(gamepad) {
 	} else {
 		$cgmzTemp?.updateGamepadRelease(gamepad);
 	}
-};
-//=============================================================================
-// Game_Temp
-//-----------------------------------------------------------------------------
-// Simulate production environment parameter
-//=============================================================================
-//-----------------------------------------------------------------------------
-// Always pass false if simulating production
-//-----------------------------------------------------------------------------
-const CGMZ_Core_GameTemp_isPlaytest = Game_Temp.prototype.isPlaytest;
-Game_Temp.prototype.isPlaytest = function() {
-	return (CGMZ.Core.SimulateProductionEnv) ? false : CGMZ_Core_GameTemp_isPlaytest.call(this);
 };
 //=============================================================================
 // Game_Event
@@ -3144,6 +3585,14 @@ Bitmap.prototype.CGMZ_strokeCurvedRectangle = function(rect, radius, color, line
 // Add sprites below windows and above windows
 //=============================================================================
 //-----------------------------------------------------------------------------
+// Get the padding for a window. Aliased by other [CGMZ] plugins, but provided
+// here as a base to ensure the function exists. id should be provided to
+// find the proper id for [CGMZ] Window Settings
+//-----------------------------------------------------------------------------
+Scene_MenuBase.prototype.CGMZ_readWindowPadding = function(/*id*/) {
+	return $gameSystem.windowPadding();
+};
+//-----------------------------------------------------------------------------
 // Initialize scene hotkeys
 //-----------------------------------------------------------------------------
 const alias_CGMZCore_SceneMenuBase_initialize = Scene_MenuBase.prototype.initialize;
@@ -3246,7 +3695,7 @@ Scene_MenuBase.prototype.CGMZ_processHotkey = function(data) {
 //-----------------------------------------------------------------------------
 // Calculate a mixed window height (some selectable, some non-selectable lines)
 //-----------------------------------------------------------------------------
-Scene_MenuBase.prototype.CGMZ_calcMixedHeight = function(selectableLines, staticLines, padding) {
+Scene_MenuBase.prototype.CGMZ_calcMixedHeight = function(selectableLines, staticLines, padding = -1) {
 	if(padding < 0) padding = $gameSystem.windowPadding();
 	return this.calcWindowHeight(selectableLines, true) + this.calcWindowHeight(staticLines, false) - padding * 2;
 };
@@ -3772,7 +4221,7 @@ CGMZ_Sprite_Gauge.prototype.bitmapWidth = function() {
 // The height for the initial bitmap
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_Gauge.prototype.bitmapHeight = function() {
-	return this._options.bitmapWidth || Sprite_Gauge.prototype.bitmapHeight.call(this);
+	return this._options.bitmapHeight || Sprite_Gauge.prototype.bitmapHeight.call(this);
 };
 //-----------------------------------------------------------------------------
 // The text height
@@ -3974,21 +4423,21 @@ CGMZ_Sprite_Gauge.prototype.labelOutlineWidth = function() {
 	return Sprite_Gauge.prototype.labelOutlineWidth.call(this);
 };
 //-----------------------------------------------------------------------------
-// Label outline width
+// Value color
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_Gauge.prototype.valueColor = function() {
 	if(this._options.hasOwnProperty('valueColor')) return this._options.valueColor;
 	return Sprite_Gauge.prototype.valueColor.call(this);
 };
 //-----------------------------------------------------------------------------
-// Label outline width
+// Value outline Color
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_Gauge.prototype.valueOutlineColor = function() {
 	if(this._options.hasOwnProperty('valueOutlineColor')) return this._options.valueOutlineColor;
 	return Sprite_Gauge.prototype.valueOutlineColor.call(this);
 };
 //-----------------------------------------------------------------------------
-// Label outline width
+// Value outline width
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_Gauge.prototype.valueOutlineWidth = function() {
 	if(typeof this._options.valueOutlineWidth === 'number') return this._options.valueOutlineWidth;
@@ -4023,7 +4472,7 @@ CGMZ_Sprite_Gauge.prototype.drawGauge = function() {
 //-----------------------------------------------------------------------------
 // Draw the gauge in a custom way
 //-----------------------------------------------------------------------------
-CGMZ_Sprite_Gauge.prototype.customRedraw = function() {
+CGMZ_Sprite_Gauge.prototype.customDrawGauge = function() {
 	// To be implemented by plugins
 };
 //-----------------------------------------------------------------------------
@@ -4046,7 +4495,7 @@ CGMZ_Sprite_Gauge.prototype.customDrawGaugeRect = function(x, y, width, height) 
 // Get the gauge rate
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_Gauge.prototype.gaugeRate = function() {
-	if(this._options.useCustomRate) this.calculateCustomGaugeRate();
+	if(this._options.useCustomRate) return this.calculateCustomGaugeRate();
 	return Sprite_Gauge.prototype.gaugeRate.call(this);
 };
 //-----------------------------------------------------------------------------
@@ -4110,13 +4559,15 @@ CGMZ_Sprite_WindowAnimatedWalkSprite.prototype = Object.create(Sprite.prototype)
 CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.constructor = CGMZ_Sprite_WindowAnimatedWalkSprite;
 //-----------------------------------------------------------------------------
 // Initialize the sprite
-// Pass optional parameters in by ext. Currently, dir is supported for the direction the walk sprite faces
+// Pass optional parameters in by ext. Supported Parameters:
+// dir: Number. Direction the walk sprite will face, default is 2 (down)
+// animate: Boolean. True / false if it should be animated, default is true.
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.initialize = function(name, index, ext = {}) {
 	Sprite.prototype.initialize.call(this);
 	this._characterName = name;
 	this._characterIndex = index;
-	this.initMembers(ext);
+	this.initExtMembers(ext);
 	this._isBigCharacter = ImageManager.isBigCharacter(name);
 	this.bitmap = ImageManager.loadCharacter(name);
 	this.setFrame(0,0,0,0);
@@ -4125,10 +4576,11 @@ CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.initialize = function(name, index
 //-----------------------------------------------------------------------------
 // Init sprite variables
 //-----------------------------------------------------------------------------
-CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.initMembers = function(ext) {
+CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.initExtMembers = function(ext) {
 	this.anchor.x = 0;
 	this.anchor.y = 0;
-	this._direction = (ext?.dir) ? ext.dir : 2;
+	this._direction = (ext.hasOwnProperty('dir')) ? ext.dir : CGMZ.CONSTANTS.DIRDOWN;
+	this.animated = (ext.hasOwnProperty('animate')) ? ext.animate : true;
 	this._pattern = 1;
 	this._timer = 0;
 };
@@ -4137,7 +4589,7 @@ CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.initMembers = function(ext) {
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_WindowAnimatedWalkSprite.prototype.update = function() {
 	Sprite.prototype.update.call(this);
-	this._timer++;
+	if(this.animated) this._timer++;
 	if(this._timer >= 15) {
 		this.updateBitmap();
 	}
@@ -4209,11 +4661,13 @@ CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.constructor = CGMZ_Sprite_Windo
 //-----------------------------------------------------------------------------
 // Initialize the sprite
 // Pass optional parameters in by ext. Currently, motion is supported
+// motion: Number. The battle motion to make, default is 13
+// animate: Boolean. If the battler should be animated, default is true
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.initialize = function(name, ext = {}) {
 	Sprite.prototype.initialize.call(this);
 	this._battlerName = name;
-	this.initMembers(ext);
+	this.initExtMembers(ext);
 	this.bitmap = ImageManager.loadSvActor(name);
 	this.setFrame(0,0,0,0);
 	this.bitmap.addLoadListener(this.updateBitmap.bind(this));
@@ -4221,10 +4675,11 @@ CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.initialize = function(name, ext
 //-----------------------------------------------------------------------------
 // Init sprite variables
 //-----------------------------------------------------------------------------
-CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.initMembers = function(ext) {
+CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.initExtMembers = function(ext) {
 	this.anchor.x = 0;
 	this.anchor.y = 0;
 	this._motion = (typeof ext?.motion !== 'undefined') ? ext.motion : 13;
+	this.animated = (ext.hasOwnProperty('animate')) ? ext.animate : true;
 	this._pattern = 0;
 	this._timer = 0;
 };
@@ -4233,7 +4688,7 @@ CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.initMembers = function(ext) {
 //-----------------------------------------------------------------------------
 CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.update = function() {
 	Sprite.prototype.update.call(this);
-	this._timer++;
+	if(this.animated) this._timer++;
 	if(this._timer >= 12) {
 		this.updateBitmap();
 	}
@@ -4256,30 +4711,87 @@ CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.updateBitmap = function() {
 CGMZ_Sprite_WindowAnimatedBattleSprite.prototype.pattern = function() {
 	return this._pattern < 3 ? this._pattern : 1;
 };
-
-function CGMZ_Sprite_ExactClickable() {
-    this.initialize(...arguments);
-}
 //=============================================================================
-// CGMZ_Sprite_ExactClickable
+// CGMZ_Sprite_WindowFace
 //-----------------------------------------------------------------------------
-// A clickable sprite that only counts pixels with an alpha value (no blank space)
+// A sprite that shows a face image
 //=============================================================================
-CGMZ_Sprite_ExactClickable.prototype = Object.create(Sprite_Clickable.prototype);
-CGMZ_Sprite_ExactClickable.prototype.constructor = CGMZ_Sprite_ExactClickable;
+function CGMZ_Sprite_WindowFace() {
+	this.initialize(...arguments);
+}
+CGMZ_Sprite_WindowFace.prototype = Object.create(Sprite.prototype);
+CGMZ_Sprite_WindowFace.prototype.constructor = CGMZ_Sprite_WindowFace;
 //-----------------------------------------------------------------------------
 // Initialize the sprite
 //-----------------------------------------------------------------------------
-CGMZ_Sprite_ExactClickable.prototype.initialize = function() {
-    Sprite_Clickable.prototype.initialize.call(this);
+CGMZ_Sprite_WindowFace.prototype.initialize = function(name = '', index = 0, ext = {}) {
+	Sprite.prototype.initialize.call(this);
+	this._faceName = name;
+	this._faceIndex = index;
+	this.initExtMembers(ext);
+	if(name) {
+		this.bitmap = ImageManager.loadFace(name);
+		this.setFaceFrame();
+	}
 };
 //-----------------------------------------------------------------------------
-// Check pixel alpha as well during hit test
+// Init sprite variables
 //-----------------------------------------------------------------------------
-CGMZ_Sprite_ExactClickable.prototype.hitTest = function(x, y) {
-	if(!Sprite_Clickable.prototype.hitTest.call(this, x, y)) return false;
+CGMZ_Sprite_WindowFace.prototype.initExtMembers = function(ext) {
+	this.anchor.x = 0;
+	this.anchor.y = 0;
+};
+//-----------------------------------------------------------------------------
+// Set a different face
+//-----------------------------------------------------------------------------
+CGMZ_Sprite_WindowFace.prototype.setFace = function(name, index) {
+	this._faceName = name;
+	this._faceIndex = index;
+	if(name) {
+		this.bitmap = ImageManager.loadFace(name);
+		this.setFaceFrame();
+	}
+};
+//-----------------------------------------------------------------------------
+// Init sprite variables
+//-----------------------------------------------------------------------------
+CGMZ_Sprite_WindowFace.prototype.setFaceFrame = function() {
+	const w = ImageManager.standardFaceWidth;
+	const h = ImageManager.standardFaceHeight;
+	const x = Math.floor((this._faceIndex % 4) * w);
+	const y = Math.floor(Math.floor(this._faceIndex / 4) * h);
+	this.setFrame(x, y, w, h);
+};
+//=============================================================================
+// Sprite_Clickable
+//-----------------------------------------------------------------------------
+// Add property to get pixel alpha value if set to exact
+//=============================================================================
+//-----------------------------------------------------------------------------
+// Also initialize exact property
+//-----------------------------------------------------------------------------
+const alias_CGMZCore_SpriteClickable_initialize = Sprite_Clickable.prototype.initialize;
+Sprite_Clickable.prototype.initialize = function() {
+	alias_CGMZCore_SpriteClickable_initialize.call(this);
+	this._cgmz_exact = false;
+};
+//-----------------------------------------------------------------------------
+// Check pixel alpha as well during hit test if exact
+//-----------------------------------------------------------------------------
+const alias_CGMZCore_SpriteClickable_hitTest = Sprite_Clickable.prototype.hitTest;
+Sprite_Clickable.prototype.hitTest = function(x, y) {
+	const oldReturn = alias_CGMZCore_SpriteClickable_hitTest.call(this, x, y);
+	if(!this._cgmz_exact || !oldReturn || !this.bitmap) {
+		return oldReturn;
+	}
 	const pixelAlpha = this.bitmap.getAlphaPixel(x, y);
-    return !!pixelAlpha;
+	return !!pixelAlpha;
+};
+//-----------------------------------------------------------------------------
+// Set the exact property
+//-----------------------------------------------------------------------------
+Sprite_Clickable.prototype.CGMZ_setExact = function(exact) {
+	this._cgmz_exact = exact;
 };
 //=============================================================================
 // CGMZ_Video
@@ -4304,7 +4816,7 @@ CGMZ_Video.initialize = function(width, height) {
 // Resize the video
 //-----------------------------------------------------------------------------
 CGMZ_Video.resize = function(width, height) {
-	if (this._element) {
+	if(this._element) {
 		this._element.style.width = width + "px";
 		this._element.style.height = height + "px";
 	}
@@ -4313,7 +4825,7 @@ CGMZ_Video.resize = function(width, height) {
 // Play a video
 //-----------------------------------------------------------------------------
 CGMZ_Video.play = function(src) {
-	this._element.src = "movies/" + src + this.videoFileExt();
+	this._element.src = "movies/" + src + CGMZ_Utils.videoFileExt();
 	this._element.onloadeddata = this._onLoad.bind(this);
 	this._element.onerror = this._onError.bind(this);
 	this._element.onended = this._onEnd.bind(this);
@@ -4338,7 +4850,7 @@ CGMZ_Video.isPlaying = function() {
 //-----------------------------------------------------------------------------
 CGMZ_Video.setVolume = function(volume) {
 	this._volume = volume;
-	if (this._element) {
+	if(this._element) {
 		this._element.volume = this._volume;
 	}
 };
@@ -4410,23 +4922,157 @@ CGMZ_Video._setupEventHandlers = function() {
 // Handle user gestures
 //-----------------------------------------------------------------------------
 CGMZ_Video._onUserGesture = function() {
-	if (!this._element.src && this._element.paused) {
+	if(!this._element.src && this._element.paused) {
 		this._element.play().catch(() => 0);
 	}
 };
+//=============================================================================
+// CGMZ_DisposableVideo
 //-----------------------------------------------------------------------------
-// Get extension
+// A video meant to be disposed, not always present
+//=============================================================================
+function CGMZ_DisposableVideo() {
+	this.initialize(...arguments);
+}
 //-----------------------------------------------------------------------------
-CGMZ_Video.videoFileExt = function() {
-	if(Utils.canPlayWebm()) {
-		return ".webm";
-	} else {
-		return ".mp4";
+// Initialize the video
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.initialize = function(width, height, id) {
+	this._element = null;
+	this._loading = false;
+	this._volume = 0;
+	this._createElement(id);
+	this.resize(width, height);
+};
+//-----------------------------------------------------------------------------
+// Resize the video
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.resize = function(width, height) {
+	if(this._element) {
+		this._element.style.width = width + "px";
+		this._element.style.height = height + "px";
 	}
 };
-
-const alias_CGMZDEMOTITLESYSTEMCORE = Scene_Title.prototype.start;
-Scene_Title.prototype.start = function() {
-    if($dataSystem?.gameTitle !== "Title System Demo") alert("You are using a Demo version of [CGMZ] Core. These are likely to be outdated, please download the plugin from the Download link rather than copying it from a demo. Demos are only meant to show you how to set the plugins up.");
-	alias_CGMZDEMOTITLESYSTEMCORE.call(this);
+//-----------------------------------------------------------------------------
+// Remove the element
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.remove = function() {
+	this._element?.remove();
+	this._element = null;
+};
+//-----------------------------------------------------------------------------
+// Play a video
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.play = function(src) {
+	this._element.src = "movies/" + src + CGMZ_Utils.videoFileExt();
+	this._element.onloadeddata = this._onLoad.bind(this);
+	this._element.onerror = this._onError.bind(this);
+	this._element.onended = this._onEnd.bind(this);
+	this._element.load();
+	this._loading = true;
+};
+//-----------------------------------------------------------------------------
+// Pause a video
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.pause = function() {
+	this._element.pause();
+	this._updateVisibility(false);
+};
+//-----------------------------------------------------------------------------
+// Check if video is playing
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.isPlaying = function() {
+	return this._loading || this._isVisible();
+};
+//-----------------------------------------------------------------------------
+// Set the volume of the video
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype.setVolume = function(volume) {
+	this._volume = volume;
+	if(this._element) {
+		this._element.volume = this._volume;
+	}
+};
+//-----------------------------------------------------------------------------
+// Create the video element
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._createElement = function(id) {
+	this._element = document.createElement("video");
+	this._element.id = `cgmzVideo-${id}`;
+	this._element.style.position = "absolute";
+	this._element.style.margin = "auto";
+	this._element.style.top = 0;
+	this._element.style.left = 0;
+	this._element.style.right = 0;
+	this._element.style.bottom = 0;
+	this._element.style.opacity = 0;
+	this._element.style.zIndex = 0;
+	this._element.setAttribute("loop", "");
+	this._element.setAttribute("playsinline", "");
+	this._element.oncontextmenu = () => false;
+	document.body.appendChild(this._element);
+};
+//-----------------------------------------------------------------------------
+// On load handling
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._onLoad = function() {
+	if(!this._element) return;
+	this._element.volume = this._volume;
+	this._element.play();
+	this._updateVisibility(true);
+	this._loading = false;
+};
+//-----------------------------------------------------------------------------
+// On error handling
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._onError = function() {
+	this._updateVisibility(false);
+};
+//-----------------------------------------------------------------------------
+// On end handling
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._onEnd = function() {
+};
+//-----------------------------------------------------------------------------
+// Update video visibility
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._updateVisibility = function(videoVisible) {
+	this._element.style.opacity = videoVisible ? 1 : 0;
+};
+//-----------------------------------------------------------------------------
+// Check if video is visible
+//-----------------------------------------------------------------------------
+CGMZ_DisposableVideo.prototype._isVisible = function() {
+	return this._element.style.opacity > 0;
+};
+//=============================================================================
+// CGMZ_Circle
+//-----------------------------------------------------------------------------
+// [CGMZ] Implementation of PIXI Circle with some circle helper functions
+//=============================================================================
+function CGMZ_Circle() {
+	this.initialize(...arguments);
+}
+CGMZ_Circle.prototype = Object.create(PIXI.Circle.prototype);
+CGMZ_Circle.prototype.constructor = CGMZ_Circle;
+//-----------------------------------------------------------------------------
+// Initialize the circle
+//-----------------------------------------------------------------------------
+CGMZ_Circle.prototype.initialize = function(x, y, radius) {
+	PIXI.Circle.call(this, x, y, radius);
+};
+//-----------------------------------------------------------------------------
+// Get a point on the edge of the circle by angle (angle provided in radians)
+//-----------------------------------------------------------------------------
+CGMZ_Circle.prototype.getEdgeByRadians = function(angle) {
+	const x = this.x + this.radius * Math.cos(angle);
+	const y = this.y + this.radius * Math.sin(angle);
+	return new Point(x, y);
+};
+//-----------------------------------------------------------------------------
+// Get a point on the edge of the circle by angle (angle provided in degrees)
+//-----------------------------------------------------------------------------
+CGMZ_Circle.prototype.getEdgeByDegrees = function(degreeAngle) {
+	const angle = CGMZ_Utils.degreesToRadians(degreeAngle);
+	return this.getEdgeByRadians(angle);
 };

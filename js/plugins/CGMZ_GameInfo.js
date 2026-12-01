@@ -13,10 +13,10 @@
  * Become a Patron to get access to beta/alpha plugins plus other goodies!
  * https://www.patreon.com/CasperGamingRPGM
  * ============================================================================
- * Version: 1.3.0
+ * Version: 1.5.0
  * ----------------------------------------------------------------------------
  * Compatibility: Only tested with my CGMZ plugins.
- * Made for RPG Maker MZ 1.9.0
+ * Made for RPG Maker MZ 1.10.0
  * ----------------------------------------------------------------------------
  * Description: This plugin adds three text fields to the title screen, such as
  * as version info, a link to your website, copyright information, or anything
@@ -51,8 +51,24 @@
  * Please note that links in this documentation could have changed since
  * written, Casper Gaming cannot control the content on the links and is not
  * liable if the link changes to something malicious.
+ * ---------------------------Window Mode--------------------------------------
+ * In window mode, text is shown as window text rather than a free sprite.
+ * This allows you to use text codes, but will break most other text features
+ * for the text at the bottom of the screen and would need to be added back in
+ * via text codes. However this will allow you to color your text with \c[x]
+ * or show icons, etc.
  * -------------------------Plugin Commands------------------------------------
  * This plugin does not use plugin commands.
+ * ------------------------------Saved Games-----------------------------------
+ * This plugin is fully compatible with saved games. This means you can:
+ *
+ * ✓ Add this plugin to a saved game and it will work as expected
+ * ✓ Change any plugin params and changes will be reflected in saved games
+ * ✓ Remove the plugin with no issue to save data
+ * ----------------------------Required Plugin---------------------------------
+ * Please note that all [CGMZ] plugins require [CGMZ] Core to be installed
+ * above them in the plugin manager. You can download it from my website:
+ * https://www.caspergaming.com/plugins/cgmz/core/
  * -----------------------------Filename---------------------------------------
  * The filename for this plugin MUST remain CGMZ_GameInfo.js
  * This is what it comes as when downloaded. The filename is used to load
@@ -60,15 +76,22 @@
  * behaving incorrectly and your game will probably crash. Please do not
  * rename the js file.
  * --------------------------Latest Version------------------------------------
- * Hi all, this latest version adds keyboard and gamepad controls that work
- * with the clickable buttons, so now your players that do not have touch
- * controls can also activate these buttons. You can also set them to not have
- * a key or gamepad button, in which case they will remain touch only.
+ * Hi all, this latest version adds window mode as an option for your text.
+ * Window mode allows you to use text codes in your text as it will be shown
+ * as window text rather than free sprite text. However, this will break most
+ * other font options added through the plugin and you will need to use text
+ * codes to add that back in.
  *
- * Version 1.3.0
- * - Added key and gamepad support for activating buttons
+ * Version 1.5.0
+ * - Added option to show text in window mode
  *
  * @param Text Options
+ *
+ * @param Window Mode
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If text is shown as a sprite (false) or as window text (true). See documentation.
  *
  * @param Font Size
  * @parent Text Options
@@ -77,12 +100,29 @@
  * @default 12
  * @desc Size of the font
  *
+ * @param Font Bold
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is bolded
+ *
+ * @param Font Italic
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is italic
+ *
  * @param Font Outline Width
  * @parent Text Options
  * @type number
  * @min 0
  * @default 2
  * @desc Bigger number means the outline will be wider. Set to 0 for no outline.
+ *
+ * @param Font Color
+ * @parent Text Options
+ * @default rgb(255, 255, 255)
+ * @desc The color of the text
  *
  * @param Font Outline Color
  * @parent Text Options
@@ -165,6 +205,11 @@
  * @min 1
  * @default 50
  * @desc The height of the button
+ *
+ * @param Exact
+ * @type boolean
+ * @default false
+ * @desc If true, transparent pixels will not count as hovered
  *
  * @param Opacity
  * @type number
@@ -254,10 +299,10 @@
  * 然后获得作者和其插件的最新资讯，以及测试版插件的试用。
  * https://www.patreon.com/CasperGamingRPGM
  * ============================================================================
- * 【插件版本】V 1.3.0
+ * 【插件版本】V 1.5.0
  * ----------------------------------------------------------------------------
  * 【兼容性】仅测试作者所制作的插件
- * 【RM版本】RPG Maker MZ 1.9.0
+ * 【RM版本】RPG Maker MZ 1.10.0
  * ----------------------------------------------------------------------------
  * 【插件描述】 
  * 1、在标题画面下方添加三段文字信息。如游戏版本、网站等。
@@ -292,8 +337,24 @@
  * Please note that links in this documentation could have changed since
  * written, Casper Gaming cannot control the content on the links and is not
  * liable if the link changes to something malicious.
+ * ---------------------------Window Mode--------------------------------------
+ * In window mode, text is shown as window text rather than a free sprite.
+ * This allows you to use text codes, but will break most other text features
+ * for the text at the bottom of the screen and would need to be added back in
+ * via text codes. However this will allow you to color your text with \c[x]
+ * or show icons, etc.
  * -------------------------Plugin Commands------------------------------------
  * This plugin does not use plugin commands.
+ * ------------------------------Saved Games-----------------------------------
+ * This plugin is fully compatible with saved games. This means you can:
+ *
+ * ✓ Add this plugin to a saved game and it will work as expected
+ * ✓ Change any plugin params and changes will be reflected in saved games
+ * ✓ Remove the plugin with no issue to save data
+ * ----------------------------Required Plugin---------------------------------
+ * Please note that all [CGMZ] plugins require [CGMZ] Core to be installed
+ * above them in the plugin manager. You can download it from my website:
+ * https://www.caspergaming.com/plugins/cgmz/core/
  * -----------------------------Filename---------------------------------------
  * The filename for this plugin MUST remain CGMZ_GameInfo.js
  * This is what it comes as when downloaded. The filename is used to load
@@ -302,16 +363,23 @@
  * rename the js file.
  * ----------------------------------------------------------------------------
  * 【版本历史】
- * Hi all, this latest version adds keyboard and gamepad controls that work
- * with the clickable buttons, so now your players that do not have touch
- * controls can also activate these buttons. You can also set them to not have
- * a key or gamepad button, in which case they will remain touch only.
+ * Hi all, this latest version adds window mode as an option for your text.
+ * Window mode allows you to use text codes in your text as it will be shown
+ * as window text rather than free sprite text. However, this will break most
+ * other font options added through the plugin and you will need to use text
+ * codes to add that back in.
  *
- * Version 1.3.0
- * - Added key and gamepad support for activating buttons
+ * Version 1.5.0
+ * - Added option to show text in window mode
  *
  * @param Text Options
  * @text 文本设置
+ *
+ * @param Window Mode
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If text is shown as a sprite (false) or as window text (true). See documentation.
  *
  * @param Font Size
  * @text 字体大小
@@ -321,6 +389,18 @@
  * @default 12
  * @desc 设置底部信息文本的字体大小。（默认12）
  *
+ * @param Font Bold
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is bolded
+ *
+ * @param Font Italic
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is italic
+ *
  * @param Font Outline Width
  * @text 文字描边大小
  * @parent Text Options
@@ -328,6 +408,11 @@
  * @min 0
  * @default 2
  * @desc 设置底部信息文本的描边大小。（默认2，设置0为无描边）
+ *
+ * @param Font Color
+ * @parent Text Options
+ * @default rgb(255, 255, 255)
+ * @desc The color of the text
  *
  * @param Font Outline Color
  * @text 文字描边颜色
@@ -421,6 +506,11 @@
  * @default 50
  * @desc 按钮的图片尺寸的高度。（默认50）
  *
+ * @param Exact
+ * @type boolean
+ * @default false
+ * @desc If true, transparent pixels will not count as hovered
+ *
  * @param Opacity
  * @type number
  * @min 0
@@ -507,10 +597,10 @@
  * alfa, ademas de otras cosas geniales!
  * https://www.patreon.com/CasperGamingRPGM
  * ============================================================================
- * Versión: 1.3.0
+ * Versión: 1.5.0
  * ----------------------------------------------------------------------------
  * Compatibilidad: Sólo probado con mis CGMZ plugins.
- * Hecho para RPG Maker MZ 1.9.0
+ * Hecho para RPG Maker MZ 1.10.0
  * ----------------------------------------------------------------------------
  * Descripción: Este plugin agrega tres campos de texto a la pantalla de
  * titulo, como informacion de la versión, un enlace a tu sitio web,
@@ -545,8 +635,24 @@
  * Please note that links in this documentation could have changed since
  * written, Casper Gaming cannot control the content on the links and is not
  * liable if the link changes to something malicious.
+ * ---------------------------Window Mode--------------------------------------
+ * In window mode, text is shown as window text rather than a free sprite.
+ * This allows you to use text codes, but will break most other text features
+ * for the text at the bottom of the screen and would need to be added back in
+ * via text codes. However this will allow you to color your text with \c[x]
+ * or show icons, etc.
  * -------------------------Plugin Commands------------------------------------
  * Este plugin no usa comandos de pluging.
+ * ------------------------------Saved Games-----------------------------------
+ * This plugin is fully compatible with saved games. This means you can:
+ *
+ * ✓ Add this plugin to a saved game and it will work as expected
+ * ✓ Change any plugin params and changes will be reflected in saved games
+ * ✓ Remove the plugin with no issue to save data
+ * ----------------------------Required Plugin---------------------------------
+ * Please note that all [CGMZ] plugins require [CGMZ] Core to be installed
+ * above them in the plugin manager. You can download it from my website:
+ * https://www.caspergaming.com/plugins/cgmz/core/
  * -----------------------------Filename---------------------------------------
  * The filename for this plugin MUST remain CGMZ_GameInfo.js
  * This is what it comes as when downloaded. The filename is used to load
@@ -554,16 +660,23 @@
  * behaving incorrectly and your game will probably crash. Please do not
  * rename the js file.
  * --------------------------Latest Version------------------------------------
- * Hi all, this latest version adds keyboard and gamepad controls that work
- * with the clickable buttons, so now your players that do not have touch
- * controls can also activate these buttons. You can also set them to not have
- * a key or gamepad button, in which case they will remain touch only.
+ * Hi all, this latest version adds window mode as an option for your text.
+ * Window mode allows you to use text codes in your text as it will be shown
+ * as window text rather than free sprite text. However, this will break most
+ * other font options added through the plugin and you will need to use text
+ * codes to add that back in.
  *
- * Version 1.3.0
- * - Added key and gamepad support for activating buttons
+ * Version 1.5.0
+ * - Added option to show text in window mode
  *
  * @param Text Options
  * @text Opciones de texto
+ *
+ * @param Window Mode
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If text is shown as a sprite (false) or as window text (true). See documentation.
  *
  * @param Font Size
  * @text Tamaño de la fuente
@@ -573,6 +686,18 @@
  * @default 12
  * @desc Tamaño de la fuente
  *
+ * @param Font Bold
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is bolded
+ *
+ * @param Font Italic
+ * @parent Text Options
+ * @type boolean
+ * @default false
+ * @desc If the font is italic
+ *
  * @param Font Outline Width
  * @text Ancho del contorno de la fuente
  * @parent Text Options
@@ -580,6 +705,11 @@
  * @min 0
  * @default 2
  * @desc Un número más grande significa que el contorno será mas ancho. Establecer en 0 para no tener contorno
+ *
+ * @param Font Color
+ * @parent Text Options
+ * @default rgb(255, 255, 255)
+ * @desc The color of the text
  *
  * @param Font Outline Color
  * @text Color del contorno de la fuente
@@ -673,6 +803,11 @@
  * @default 50
  * @desc La altura del botón
  *
+ * @param Exact
+ * @type boolean
+ * @default false
+ * @desc If true, transparent pixels will not count as hovered
+ *
  * @param Opacity
  * @type number
  * @min 0
@@ -743,7 +878,7 @@
  * @default -1
 */
 Imported.CGMZ_GameInfo = true;
-CGMZ.Versions["Game Info"] = "1.3.0";
+CGMZ.Versions["Game Info"] = "1.5.0";
 CGMZ.GameInfo = {};
 CGMZ.GameInfo.parameters = PluginManager.parameters('CGMZ_GameInfo');
 CGMZ.GameInfo.LeftText = CGMZ.GameInfo.parameters["Left Text"];
@@ -751,13 +886,17 @@ CGMZ.GameInfo.CenterText = CGMZ.GameInfo.parameters["Center Text"];
 CGMZ.GameInfo.RightText = CGMZ.GameInfo.parameters["Right Text"];
 CGMZ.GameInfo.FontFace = CGMZ.GameInfo.parameters["Font Face"];
 CGMZ.GameInfo.FontOutlineColor = CGMZ.GameInfo.parameters["Font Outline Color"];
+CGMZ.GameInfo.FontColor = CGMZ.GameInfo.parameters["Font Color"];
 CGMZ.GameInfo.BackgroundGradient1 = CGMZ.GameInfo.parameters["Background Gradient 1"];
 CGMZ.GameInfo.BackgroundGradient2 = CGMZ.GameInfo.parameters["Background Gradient 2"];
 CGMZ.GameInfo.FontSize = Number(CGMZ.GameInfo.parameters["Font Size"]);
 CGMZ.GameInfo.FontOutlineWidth = Number(CGMZ.GameInfo.parameters["Font Outline Width"]);
 CGMZ.GameInfo.OpacityStep = Number(CGMZ.GameInfo.parameters["Opacity Step"]);
 CGMZ.GameInfo.BackgroundRectHeight = Number(CGMZ.GameInfo.parameters["Background Rect Height"]);
-CGMZ.GameInfo.Buttons = CGMZ_Utils.parseJSON(CGMZ.GameInfo.parameters["Buttons"], [], "CGMZ Game Info", "Your Buttons parameter was set up incorrectly and could not be read.");
+CGMZ.GameInfo.FontBold = (CGMZ.GameInfo.parameters["Font Bold"] === 'true');
+CGMZ.GameInfo.FontItalic = (CGMZ.GameInfo.parameters["Font Italic"] === 'true');
+CGMZ.GameInfo.WindowMode = (CGMZ.GameInfo.parameters["Window Mode"] === 'true');
+CGMZ.GameInfo.Buttons = CGMZ_Utils.parseJSON(CGMZ.GameInfo.parameters["Buttons"], [], "[CGMZ] Game Info", "Your Buttons parameter was set up incorrectly and could not be read.");
 //=============================================================================
 // Scene_Title
 //-----------------------------------------------------------------------------
@@ -783,13 +922,28 @@ Scene_Title.prototype.CGMZ_GameInfo_DrawGameInfo = function () {
 	if(CGMZ.GameInfo.BackgroundRectHeight) {
 		bitmap.gradientFillRect(0, Graphics.height - CGMZ.GameInfo.BackgroundRectHeight, Graphics.width, CGMZ.GameInfo.BackgroundRectHeight, CGMZ.GameInfo.BackgroundGradient1, CGMZ.GameInfo.BackgroundGradient2, true);
 	}
-	if(CGMZ.GameInfo.FontFace) bitmap.fontFace = CGMZ.GameInfo.FontFace;
+	bitmap.fontFace = CGMZ.GameInfo.FontFace || $gameSystem.mainFontFace();
+	bitmap.fontBold = CGMZ.GameInfo.FontBold;
+	bitmap.fontItalic = CGMZ.GameInfo.FontItalic;
 	bitmap.outlineColor = CGMZ.GameInfo.FontOutlineColor;
 	bitmap.outlineWidth = CGMZ.GameInfo.FontOutlineWidth;
     bitmap.fontSize = CGMZ.GameInfo.FontSize;
-	bitmap.drawText(CGMZ.GameInfo.LeftText, x, y, maxWidth, 48, 'left');
-    bitmap.drawText(CGMZ.GameInfo.CenterText, x, y, maxWidth, 48, 'center');
-	bitmap.drawText(CGMZ.GameInfo.RightText, x, y, maxWidth, 48, 'right');
+	bitmap.textColor = CGMZ.GameInfo.FontColor;
+	if(CGMZ.GameInfo.WindowMode) {
+		const window1 = new CGMZ_Window_BitmapDummy();
+		const bitmap1 = window1.getTextCodeBitmap(CGMZ.GameInfo.LeftText);
+		const window2 = new CGMZ_Window_BitmapDummy();
+		const bitmap2 = window2.getTextCodeBitmap(CGMZ.GameInfo.CenterText);
+		const window3 = new CGMZ_Window_BitmapDummy();
+		const bitmap3 = window3.getTextCodeBitmap(CGMZ.GameInfo.RightText);
+		bitmap.blt(bitmap1, 0, 0, bitmap1.width, bitmap1.height, x, y, bitmap1.width, bitmap1.height);
+		bitmap.blt(bitmap2, 0, 0, bitmap2.width, bitmap2.height, (maxWidth - bitmap2.width) / 2, y, bitmap2.width, bitmap2.height);
+		bitmap.blt(bitmap3, 0, 0, bitmap3.width, bitmap3.height, Graphics.width - x - bitmap3.width, y, bitmap3.width, bitmap3.height);
+	} else {
+		bitmap.drawText(CGMZ.GameInfo.LeftText, x, y, maxWidth, 48, 'left');
+		bitmap.drawText(CGMZ.GameInfo.CenterText, x, y, maxWidth, 48, 'center');
+		bitmap.drawText(CGMZ.GameInfo.RightText, x, y, maxWidth, 48, 'right');
+	}
 };
 //-----------------------------------------------------------------------------
 // Draw CGMZ social media / patreon / etc buttons
@@ -840,6 +994,7 @@ Sprite_CGMZ_GameInfo_Button.prototype.initialize = function(btn) {
 	this._hoverCursor = btn["Cursor"];
 	this._keyboardGamepadInputCooldown = 0;
 	this._isKeyboardGamepadInput = false;
+	if(btn.Exact === 'true') this.CGMZ_setExact(true);
 };
 //-----------------------------------------------------------------------------
 // On destroy, turn cursor back to normal
@@ -931,10 +1086,4 @@ Sprite_CGMZ_GameInfo_Button.prototype.onClick = function() {
 		const f = new Function(this._js);
 		f.call(this);
 	}
-};
-
-const alias_CGMZDEMOTITLESYSTEMGAMEINFO = Scene_Title.prototype.start;
-Scene_Title.prototype.start = function() {
-    if($dataSystem?.gameTitle !== "Title System Demo") alert("You are using a Demo version of [CGMZ] Game Info. These are likely to be outdated, please download the plugin from the Download link rather than copying it from a demo. Demos are only meant to show you how to set the plugins up.");
-	alias_CGMZDEMOTITLESYSTEMGAMEINFO.call(this);
 };
